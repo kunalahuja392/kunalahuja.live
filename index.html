@@ -12,7 +12,7 @@
 <meta property="og:title" content="Kunal Ahuja: 5 businesses. 0 investors. 24 years.">
 <meta property="og:description" content="Entrepreneur from Nagpur. Founder of Legal Wegal, Branditude Global, Hitech Pathshala, The Shakes Company and Drip In Café.">
 <meta property="og:url" content="https://kunalahuja.live/">
-<meta property="og:image" content="https://kunalahuja.live/hero-workspace.jpg">
+<meta property="og:image" content="https://kunalahuja.live/kunal-ahuja.jpg">
 <meta property="profile:first_name" content="Kunal"><meta property="profile:last_name" content="Ahuja">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0c0a'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' fill='%23ff6a2b' text-anchor='middle'%3EKA%3C/text%3E%3C/svg%3E">
@@ -25,6 +25,7 @@
       "@id": "https://kunalahuja.live/#person",
       "name": "Kunal Ahuja",
       "url": "https://kunalahuja.live/",
+      "image": "https://kunalahuja.live/kunal-ahuja.jpg",
       "jobTitle": "Founder & CEO, Legal Wegal",
       "memberOf": {"@type":"Organization","name":"WICASA Nagpur","description":"Former Vice Chairman"},
       "description": "Indian entrepreneur from Nagpur; founder of Legal Wegal, Branditude Global, Hitech Pathshala, The Shakes Company and Drip In Café; former Vice Chairman of WICASA Nagpur.",
@@ -135,8 +136,8 @@ nav ul a:hover{color:var(--ink)}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:28px}
 .hello{font-size:clamp(20px,2.4vw,30px);color:var(--muted)}
 .hello .serif{color:var(--ink);font-size:1.25em}
-.ticker{font-size:clamp(16px,1.6vw,20px);color:var(--muted);text-align:right}
-.ticker .roll{display:inline-block;height:1.5em;line-height:1.5em;overflow:hidden;vertical-align:bottom;color:var(--ink);font-weight:700;text-align:left}
+.ticker{font-size:clamp(16px,1.6vw,20px);color:var(--muted);display:flex;align-items:center;gap:.35em;line-height:1.5em}
+.ticker .roll{display:inline-block;height:1.5em;line-height:1.5em;overflow:hidden;color:var(--ink);font-weight:700;text-align:left}
 .ticker .roll>span{display:block;animation:roll 12.5s infinite}
 .ticker .roll>span>span{display:block;height:1.5em;white-space:nowrap}
 @keyframes roll{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-100%)}40%,56%{transform:translateY(-200%)}60%,76%{transform:translateY(-300%)}80%,96%{transform:translateY(-400%)}100%{transform:translateY(-500%)}}
@@ -279,6 +280,18 @@ footer{padding:80px 0 40px;overflow:hidden}
 .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:24px}
 .foot-row a:hover{color:var(--accent)}
 
+.hav{width:56px;height:56px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:14px;border:2px solid var(--accent)}
+.navr{display:flex;align-items:center;gap:12px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);transition:transform .3s}
+.burger.x span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger.x span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:45;background:rgba(14,12,10,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:6px;opacity:0;pointer-events:none;transition:opacity .3s}
+.mmenu.on{opacity:1;pointer-events:auto}
+.mmenu a{font-weight:850;font-stretch:65%;text-transform:uppercase;font-size:56px;line-height:1.05}
+.mmenu a:active{color:var(--accent)}
+.mmenu p{margin-top:28px;color:var(--muted)}
+.mbar{display:none}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -286,8 +299,8 @@ footer{padding:80px 0 40px;overflow:hidden}
 
 @media (max-width:980px){
   nav ul{display:none}
+  .burger{display:flex}
   .hero-top{flex-direction:column;align-items:flex-start}
-  .ticker{text-align:left}
   .hero-bottom{grid-template-columns:1fr;gap:26px}
   .about,.contact{grid-template-columns:1fr;gap:44px}
   .stats{grid-template-columns:repeat(3,1fr)}
@@ -304,6 +317,25 @@ footer{padding:80px 0 40px;overflow:hidden}
 }
 @media (max-width:560px){
   .wrap{padding:0 20px}
+  body{padding-bottom:84px}
+  .mbar{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;padding:8px;background:rgba(22,19,15,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;transform:translateY(120%);transition:transform .35s}
+  .mbar.on{transform:none}
+  .mbar .btn{flex:1;justify-content:center;padding:13px 16px}
+  .hero{min-height:auto;padding:108px 0 40px}
+  h1.name{font-size:27vw;gap:0}
+  .hello{font-size:19px}
+  .hav{width:44px;height:44px}
+  .hero-bottom p{font-size:16px}
+  h2{font-size:52px}
+  .marquee span{font-size:26px}
+  .v{padding:26px 4px}
+  .v h3{font-size:34px}
+  .portrait{aspect-ratio:4/4.6}
+  .post blockquote{font-size:18px}
+  summary{font-size:18px}
+  .route-quote{font-size:26px}
+  .cp .km{font-size:30px}
+  .foot-name{font-size:17vw}
   .batt span{display:none}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}
@@ -328,15 +360,21 @@ footer{padding:80px 0 40px;overflow:hidden}
       <li><a href="/portfolio/">Portfolio</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <div class="batt" title="Battery 3%. Obviously."><i></i><span>3% · still building</span></div>
+    <div class="navr"><div class="batt" title="Battery 3%. Obviously."><i></i><span>3% · still building</span></div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>
   </div>
 </nav>
+<div class="mmenu" id="mmenu">
+  <a href="#about">About</a><a href="#route">Story</a><a href="#ventures">Ventures</a><a href="#speaking">Speaking</a><a href="/portfolio/">Portfolio</a><a href="#contact">Contact</a>
+  <p>kunal@branditudeglobal.com</p>
+</div>
+<div class="mbar"><a href="/portfolio/" class="btn btn-o">Portfolio</a><a href="https://wa.me/918208221425?text=Hi%20Kunal%2C%20I%20found%20you%20on%20kunalahuja.live" class="btn btn-a" target="_blank" rel="noopener">WhatsApp ↗</a></div>
 
 <header class="hero" id="top">
   <div class="hero-bg"><img src="hero-workspace.jpg" alt="" fetchpriority="high"></div>
   <div class="wrap">
     <div class="hero-top">
-      <p class="hello">Hello, I'm <span class="serif">Kunal</span>. I build things in Nagpur.</p>
+      <p class="hello"><img class="hav" src="kunal-ahuja-square.jpg" alt="Kunal Ahuja" width="56" height="56">Hello, I'm <span class="serif">Kunal</span>. I build things in Nagpur.</p>
       <p class="ticker">Founder of <span class="roll"><span><span>Legal Wegal</span><span>Branditude Global</span><span>Hitech Pathshala</span><span>The Shakes Company</span><span>Drip In Café</span><span>Legal Wegal</span></span></span></p>
     </div>
     <h1 class="name"><span class="w"><span>Kunal</span></span><span class="w"><span>Ahuja</span></span></h1>
@@ -363,8 +401,7 @@ footer{padding:80px 0 40px;overflow:hidden}
 <section id="about">
   <div class="wrap about">
     <div class="portrait rv">
-      <!-- Replace with: <img src="kunal-ahuja.jpg" alt="Kunal Ahuja, entrepreneur from Nagpur"> -->
-      <div class="ph">KA</div>
+      <img src="kunal-ahuja.jpg" alt="Kunal Ahuja speaking at a podium, entrepreneur from Nagpur" loading="lazy" width="680" height="850">
       <div class="tag"><b>Kunal Ahuja</b>Founder &amp; CEO, Legal Wegal · Nagpur, India</div>
     </div>
     <div class="about-text rv">
@@ -543,6 +580,12 @@ footer{padding:80px 0 40px;overflow:hidden}
     const el=e.target,n=+el.dataset.n,suf=el.dataset.s?'<sup>'+el.dataset.s+'</sup>':''; let t0=null;
     const f=ts=>{t0??=ts;const p=Math.min((ts-t0)/1400,1),v=Math.round(n*(1-Math.pow(1-p,3)));el.innerHTML=v+(p===1?suf:'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
   document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+  const bg=document.getElementById('burger'),mm=document.getElementById('mmenu');
+  const tg=o=>{mm.classList.toggle('on',o);bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+  bg.addEventListener('click',()=>tg(!mm.classList.contains('on')));
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tg(false)));
+  const mb=document.querySelector('.mbar'),ct=document.getElementById('contact');
+  const onB=()=>{const r=ct.getBoundingClientRect();mb.classList.toggle('on',scrollY>innerHeight*.6&&r.top>innerHeight)};onB();addEventListener('scroll',onB,{passive:true});
   // stepper
   const st=document.getElementById('stepper'),ans=[];let cur=1;
   const show=i=>{cur=i;st.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===i));st.querySelectorAll('.prog i').forEach((b,k)=>b.classList.toggle('on',k<i))};
