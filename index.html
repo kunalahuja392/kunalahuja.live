@@ -96,7 +96,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter+Tight:wght@300..800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="hero-gold.jpg">
+<link rel="preload" as="image" href="hero-arch.jpg" media="(min-width:1025px)">
+<link rel="preload" as="image" href="hero-arch-m.jpg" media="(max-width:1024px)">
 <style>
 :root{
   --bg:#070707; --bg2:#0d0c0b; --card:#111010; --line:rgba(245,238,225,.11);
@@ -166,8 +167,8 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 /* HERO */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 48px;overflow:hidden;isolation:isolate}
 .hero-art{position:absolute;inset:0;z-index:-1}
-.hero-art img{position:absolute;right:-4%;top:0;height:100%;width:78%;object-fit:cover;object-position:70% 50%;opacity:.9;transform:scale(1.08);will-change:transform;-webkit-mask-image:linear-gradient(to right,transparent,#000 40%);mask-image:linear-gradient(to right,transparent,#000 40%)}
-.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(7,7,7,.2) 45%,rgba(7,7,7,.5)),radial-gradient(circle at 15% 60%,rgba(7,7,7,.9),transparent 55%)}
+.hero-art img{position:absolute;right:0;top:0;height:100%;width:100%;object-fit:cover;object-position:62% 50%;opacity:1;transform:scale(1.08);will-change:transform;}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,rgba(7,7,7,0) 38%),linear-gradient(to right,rgba(7,7,7,.65),rgba(7,7,7,0) 55%)}
 .hero-meta{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:auto;padding-top:20px}
 .hero-meta .l{display:flex;gap:14px;align-items:center}
 .hero-meta .l i{width:40px;height:1px;background:var(--gold)}
@@ -246,6 +247,8 @@ section{position:relative;padding:160px 0}
 .vc .go{margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.08em;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
 .vc .go i{font-style:normal;color:var(--gold2);transition:transform .4s var(--ease)}
 .vc:hover .go i{transform:translateX(6px)}
+.vc .go2{margin-top:0;padding-top:12px}
+.vc a.go:hover{color:var(--gold2)}
 .hs-bar{height:1px;background:var(--line);margin:48px 40px 0;position:relative;max-width:1240px}
 .hs-bar i{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--gold);transform-origin:0;transform:scaleX(0)}
 
@@ -351,7 +354,8 @@ footer{padding:120px 0 40px;overflow:hidden}
   .wrap{padding:0 24px}
   nav ul,.ncta{display:none}
   .burger{display:flex}
-  .hero-art img{width:100%;right:0;opacity:.55;-webkit-mask-image:none;mask-image:none}
+  .hero-art img{object-position:50% 0%;opacity:.95}
+  .hero-art::after{background:linear-gradient(to top,var(--bg) 30%,rgba(7,7,7,.55) 62%,rgba(7,7,7,.1) 85%,rgba(7,7,7,.35))}
   .hero-foot{grid-template-columns:1fr;gap:28px}
   .scroll{display:none}
   .nums{grid-template-columns:repeat(2,1fr)}
@@ -365,6 +369,7 @@ footer{padding:120px 0 40px;overflow:hidden}
   .hs-track::-webkit-scrollbar{display:none}
   .vc{flex:0 0 82vw;scroll-snap-align:start}
   .hs-bar{display:none}
+  .hs-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:36px}
   .clients{grid-template-columns:1fr;gap:28px}
   .journey,.faq,.contact{grid-template-columns:1fr;gap:56px}
   .j-side{position:relative;top:0}
@@ -432,7 +437,7 @@ footer{padding:120px 0 40px;overflow:hidden}
 <div class="mbar" id="mbar"><a href="/portfolio/" class="btn btn-o">Portfolio</a><a href="https://wa.me/918208221425?text=Hi%20Kunal%2C%20I%20found%20you%20on%20kunalahuja.live" class="btn btn-g" target="_blank" rel="noopener">WhatsApp</a></div>
 
 <header class="hero" id="top">
-  <div class="hero-art"><img id="heroimg" src="hero-gold.jpg" alt="" fetchpriority="high"></div>
+  <div class="hero-art"><picture><source media="(max-width:1024px)" srcset="hero-arch-m.jpg"><img id="heroimg" src="hero-arch.jpg" alt="" fetchpriority="high"></picture></div>
   <div class="wrap">
     <div class="hero-meta fade-in">
       <div class="l"><i></i><span class="label">Entrepreneur · Speaker</span></div>
@@ -493,10 +498,12 @@ footer{padding:120px 0 40px;overflow:hidden}
         <div class="im"><img src="v-brand.jpg" alt="Branditude Global" loading="lazy"><span class="no">02</span></div>
         <div class="bd"><span class="cat">Marketing &amp; Technology</span><h3>Branditude <em>Global</em></h3><p>Performance marketing, branding, websites and SEO. 80+ clients and 160+ projects, including Unacademy, Swiggy and Zomato.</p><span class="go">branditudeglobal.com <i>→</i></span></div>
       </a>
-      <a class="vc" href="https://cajuniors.com" target="_blank" rel="noopener" data-cursor="Visit">
-        <div class="im"><img src="v-edu.jpg" alt="Hitech Pathshala" loading="lazy"><span class="no">03</span></div>
-        <div class="bd"><span class="cat">EdTech · AI</span><h3>Hitech <em>Pathshala</em></h3><p>Kunal's first company. AI answer-sheet evaluation at ₹1 a page, CA/CS/CMA test series and six study apps. With A2Z Edu Solutions.</p><span class="go">cajuniors.com <i>→</i></span></div>
-      </a>
+      <div class="vc" data-cursor>
+        <div class="im"><img src="v-edu.jpg" alt="Hitech Pathshala and A2Z Edu Solutions" loading="lazy"><span class="no">03</span></div>
+        <div class="bd"><span class="cat">EdTech · AI</span><h3>Hitech <em>Pathshala</em></h3><p>Kunal's first company: CA/CS/CMA test series and six study apps. Its AI evaluation arm, A2Z Edu Solutions, checks answer sheets for ₹1 a page.</p>
+          <a class="go" href="https://cajuniors.com" target="_blank" rel="noopener" data-cursor="Visit">cajuniors.com <i>→</i></a>
+          <a class="go go2" href="https://a2zedusolutions.com" target="_blank" rel="noopener" data-cursor="Visit">a2zedusolutions.com <i>→</i></a></div>
+      </div>
       <div class="vc" data-cursor>
         <div class="im"><img src="v-cafe.jpg" alt="Drip In Café and The Shakes Company" loading="lazy"><span class="no">04</span></div>
         <div class="bd"><span class="cat">Food &amp; Beverage</span><h3>Drip In Café <em>&amp; The Shakes Co.</em></h3><p>A coffee-and-desserts café and a shakes brand, both in Nagpur.</p><span class="go">Nagpur, India <i>✦</i></span></div>
